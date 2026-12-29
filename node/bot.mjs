@@ -38,8 +38,9 @@ function saveState(s){writeFileSync(STATE_PATH,JSON.stringify(s,null,2));}
 const log=(...a)=>console.log(new Date().toISOString(),...a);
 async function order(key,state,symbol,side,qty,effect,why){
   state.n+=1;
-  const body={client_order_id:`mf1.${COMMIT8}.${state.n}`,symbol,asset_class:ASSET,side,type:"market",time_in_force:"day",qty:(Math.round(qty*10000)/10000).toFixed(4),position_effect:effect,extended_hours:false};
-  const res=await api(key,"/v1/orders",{method:"POST",body:JSON.stringify(body)});
+  const dec=(SLEEVES.find(x=>x.symbol===symbol)||{}).dec??4; const f=Math.pow(10,dec); qty=Math.round(qty*f)/f; if(qty<=0)return null;
+  const body={client_order_id:`mf1.${COMMIT8}.${state.n}`,symbol,asset_class:ASSET,side,type:"market",time_in_force:"day",qty:qty.toFixed(dec),position_effect:effect,extended_hours:false};
+  let res; try{res=await api(key,"/v1/orders",{method:"POST",body:JSON.stringify(body)});}catch(e){log(`ORDER ${body.client_order_id} ${side} ${symbol} REFUSED ${e.message}`);saveState(state);return null;}
   log(`ORDER ${body.client_order_id} ${side} ${body.qty} ${symbol} (${why}) -> ${res.order?.status} fill=${res.order?.filled_qty??"?"}@${res.order?.avg_fill_price??"?"}`);
   saveState(state); return res;
 }
