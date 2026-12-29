@@ -15,7 +15,7 @@ const COMMIT8 = process.env.RACE_COMMIT8 || "00000000";
 const POLL_MS = Number(process.env.POLL_MS || 900000);
 const STATE_PATH = process.env.BOT_STATE || new URL("./bot-state.json", import.meta.url).pathname;
 const SLEEVES = [{"symbol": "EUR-USD.KRAKEN", "cls": "fx", "slug": "eur-usd"}, {"symbol": "GBP-USD.KRAKEN", "cls": "fx", "slug": "gbp-usd"}, {"symbol": "AUD-USD.KRAKEN", "cls": "fx", "slug": "aud-usd"}, {"symbol": "USD-CHF.KRAKEN", "cls": "fx", "slug": "usd-chf"}, {"symbol": "USD-CAD.KRAKEN", "cls": "fx", "slug": "usd-cad"}];
-const ASSET = "fx", MAX_W = 0.08, MAX_GROSS = 0.32, BAND_W = 0.015;
+const ASSET = "fx", MAX_W = 0.08, MAX_GROSS = 0.32, BAND_W = 0.006;
 const MIN_NOTIONAL = 250, STOP_PCT = -0.03, DAY_LOCK = 0.0035;
 export function ema(v,p){const k=2/(p+1);let e=v[0];for(let i=1;i<v.length;i++)e=v[i]*k+e*(1-k);return e;}
 export function tide(closes){
@@ -38,7 +38,7 @@ function saveState(s){writeFileSync(STATE_PATH,JSON.stringify(s,null,2));}
 const log=(...a)=>console.log(new Date().toISOString(),...a);
 async function order(key,state,symbol,side,qty,effect,why){
   state.n+=1;
-  const body={client_order_id:`mf1.${COMMIT8}.${state.n}`,symbol,asset_class:ASSET,side,type:"market",time_in_force:"day",qty:(Math.round(qty*100000)/100000).toFixed(5),position_effect:effect,extended_hours:false};
+  const body={client_order_id:`mf1.${COMMIT8}.${state.n}`,symbol,asset_class:ASSET,side,type:"market",time_in_force:"day",qty:(Math.round(qty*10000)/10000).toFixed(4),position_effect:effect,extended_hours:false};
   const res=await api(key,"/v1/orders",{method:"POST",body:JSON.stringify(body)});
   log(`ORDER ${body.client_order_id} ${side} ${body.qty} ${symbol} (${why}) -> ${res.order?.status} fill=${res.order?.filled_qty??"?"}@${res.order?.avg_fill_price??"?"}`);
   saveState(state); return res;
