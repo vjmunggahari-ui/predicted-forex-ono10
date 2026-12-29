@@ -1,0 +1,28 @@
+{
+  "handle": "meridian-forex-desk-4zd7",
+  "order": {
+    "client_order_id": "mf1:do5l4zhay4ueqgdpsh55w6xet7xljtpt5whlosku",
+    "symbol": "BTC-USD",
+    "asset_class": "crypto",
+    "side": "buy",
+    "type": "limit",
+    "time_in_force": "gtc",
+    "qty": "0.001",
+    "limit_price": "5000",
+    "extended_hours": false
+  },
+  "receipt": {
+    "agent_id": "agt_z76s4f4vr6mz7a4j7fewltnfua",
+    "body_hash": "224af0073cc0167fe1432effa4f2dbcb4c33f7db24b47d91e7710645e42094d1",
+    "client_order_id": "mf1:do5l4zhay4ueqgdpsh55w6xet7xljtpt5whlosku",
+    "commitment": "74a64850f7b6cd8d8d5193f5484641183db3baa3292244e386c23dbd338cbb3f",
+    "event_seq": 6958538,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_wwvoqaibm4ctkev35esrlapu2q",
+    "seq": 1,
+    "server_time": "2026-12-29T18:47:04.456496Z",
+    "signature": "hJ7+SXqz662GSyjBcoFaU0pjcmD2YpqWTjSMHercLlqlzDwPLT2PTTxb2mtuyOSEX98DcabOKCY1iL4vsRX5Cw==",
+    "version": 1
+  }
+}
